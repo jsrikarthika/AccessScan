@@ -10,10 +10,15 @@ function App()
     const [results, setResults] = useState(null)
 
     const [history, setHistory] = useState(() => {
+    try {
         const savedHistory = localStorage.getItem('accessScanHistory')
-
         return savedHistory ? JSON.parse(savedHistory) : []
-    })
+    }
+    catch (error) {
+        console.error('Unable to load scan history:', error)
+        return []
+    }
+})
 
     useEffect(() => {
         localStorage.setItem(
@@ -339,7 +344,7 @@ const getIssueGuidance = (issue) => {
 
                         <div className="stat-card">
                             <div className="stat-top">
-                                <span>Average score</span>
+                                <span>Latest scan score</span>
                                 <span className="stat-icon green">◎</span>
                             </div>
                             <h2>{results ? `${averageScore}/100` : '—'}</h2>
